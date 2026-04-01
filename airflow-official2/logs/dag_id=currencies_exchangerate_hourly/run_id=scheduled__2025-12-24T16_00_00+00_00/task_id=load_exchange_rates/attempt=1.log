@@ -1,0 +1,76 @@
+[2025-12-24T17:00:01.798+0000] {taskinstance.py:1979} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: currencies_exchangerate_hourly.load_exchange_rates scheduled__2025-12-24T16:00:00+00:00 [queued]>
+[2025-12-24T17:00:01.822+0000] {taskinstance.py:1979} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: currencies_exchangerate_hourly.load_exchange_rates scheduled__2025-12-24T16:00:00+00:00 [queued]>
+[2025-12-24T17:00:01.823+0000] {taskinstance.py:2193} INFO - Starting attempt 1 of 2
+[2025-12-24T17:00:01.863+0000] {taskinstance.py:2217} INFO - Executing <Task(PythonOperator): load_exchange_rates> on 2025-12-24 16:00:00+00:00
+[2025-12-24T17:00:01.875+0000] {standard_task_runner.py:60} INFO - Started process 3390 to run task
+[2025-12-24T17:00:01.881+0000] {standard_task_runner.py:87} INFO - Running: ['***', 'tasks', 'run', 'currencies_exchangerate_hourly', 'load_exchange_rates', 'scheduled__2025-12-24T16:00:00+00:00', '--job-id', '243', '--raw', '--subdir', 'DAGS_FOLDER/currencies_exchangerate_dag.py', '--cfg-path', '/tmp/tmpgzs6j9a_']
+[2025-12-24T17:00:01.886+0000] {standard_task_runner.py:88} INFO - Job 243: Subtask load_exchange_rates
+[2025-12-24T17:00:02.005+0000] {task_command.py:423} INFO - Running <TaskInstance: currencies_exchangerate_hourly.load_exchange_rates scheduled__2025-12-24T16:00:00+00:00 [running]> on host 5ee3a64ee0a0
+[2025-12-24T17:00:02.221+0000] {taskinstance.py:2513} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='currencies_exchangerate_hourly' AIRFLOW_CTX_TASK_ID='load_exchange_rates' AIRFLOW_CTX_EXECUTION_DATE='2025-12-24T16:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2025-12-24T16:00:00+00:00'
+[2025-12-24T17:00:02.224+0000] {load_currencies_exchangerate.py:19} INFO - Fetching exchange rates for USD
+[2025-12-24T17:00:06.252+0000] {taskinstance.py:2731} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.8/site-packages/urllib3/connection.py", line 174, in _new_conn
+    conn = connection.create_connection(
+  File "/home/airflow/.local/lib/python3.8/site-packages/urllib3/util/connection.py", line 72, in create_connection
+    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):
+  File "/usr/local/lib/python3.8/socket.py", line 918, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+socket.gaierror: [Errno -5] No address associated with hostname
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.8/site-packages/urllib3/connectionpool.py", line 715, in urlopen
+    httplib_response = self._make_request(
+  File "/home/airflow/.local/lib/python3.8/site-packages/urllib3/connectionpool.py", line 404, in _make_request
+    self._validate_conn(conn)
+  File "/home/airflow/.local/lib/python3.8/site-packages/urllib3/connectionpool.py", line 1058, in _validate_conn
+    conn.connect()
+  File "/home/airflow/.local/lib/python3.8/site-packages/urllib3/connection.py", line 363, in connect
+    self.sock = conn = self._new_conn()
+  File "/home/airflow/.local/lib/python3.8/site-packages/urllib3/connection.py", line 186, in _new_conn
+    raise NewConnectionError(
+urllib3.exceptions.NewConnectionError: <urllib3.connection.HTTPSConnection object at 0x7f153f22d880>: Failed to establish a new connection: [Errno -5] No address associated with hostname
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.8/site-packages/requests/adapters.py", line 486, in send
+    resp = conn.urlopen(
+  File "/home/airflow/.local/lib/python3.8/site-packages/urllib3/connectionpool.py", line 799, in urlopen
+    retries = retries.increment(
+  File "/home/airflow/.local/lib/python3.8/site-packages/urllib3/util/retry.py", line 592, in increment
+    raise MaxRetryError(_pool, url, error or ResponseError(cause))
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='openexchangerates.org', port=443): Max retries exceeded with url: /api/latest.json?app_id=8ff33be5d4fe40e0a48a27e609f3b8ed (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x7f153f22d880>: Failed to establish a new connection: [Errno -5] No address associated with hostname'))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/models/taskinstance.py", line 444, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/models/taskinstance.py", line 414, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/operators/python.py", line 200, in execute
+    return_value = self.execute_callable()
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/operators/python.py", line 217, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+  File "/opt/airflow/backend/src/loaders/load_currencies_exchangerate.py", line 21, in load_exchange_rates
+    rates = get_exchange_rates(
+  File "/opt/airflow/backend/src/api/exchangerate.py", line 20, in get_exchange_rates
+    response = requests.get(
+  File "/home/airflow/.local/lib/python3.8/site-packages/requests/api.py", line 73, in get
+    return request("get", url, params=params, **kwargs)
+  File "/home/airflow/.local/lib/python3.8/site-packages/requests/api.py", line 59, in request
+    return session.request(method=method, url=url, **kwargs)
+  File "/home/airflow/.local/lib/python3.8/site-packages/requests/sessions.py", line 589, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/home/airflow/.local/lib/python3.8/site-packages/requests/sessions.py", line 703, in send
+    r = adapter.send(request, **kwargs)
+  File "/home/airflow/.local/lib/python3.8/site-packages/requests/adapters.py", line 519, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='openexchangerates.org', port=443): Max retries exceeded with url: /api/latest.json?app_id=8ff33be5d4fe40e0a48a27e609f3b8ed (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x7f153f22d880>: Failed to establish a new connection: [Errno -5] No address associated with hostname'))
+[2025-12-24T17:00:06.281+0000] {taskinstance.py:1149} INFO - Marking task as UP_FOR_RETRY. dag_id=currencies_exchangerate_hourly, task_id=load_exchange_rates, execution_date=20251224T160000, start_date=20251224T170001, end_date=20251224T170006
+[2025-12-24T17:00:06.317+0000] {standard_task_runner.py:107} ERROR - Failed to execute job 243 for task load_exchange_rates (HTTPSConnectionPool(host='openexchangerates.org', port=443): Max retries exceeded with url: /api/latest.json?app_id=8ff33be5d4fe40e0a48a27e609f3b8ed (Caused by NewConnectionError('<urllib3.connection.HTTPSConnection object at 0x7f153f22d880>: Failed to establish a new connection: [Errno -5] No address associated with hostname')); 3390)
+[2025-12-24T17:00:06.353+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 1
+[2025-12-24T17:00:06.412+0000] {taskinstance.py:3312} INFO - 0 downstream tasks scheduled from follow-on schedule check

@@ -1,0 +1,107 @@
+[2026-02-18T16:37:45.373+0000] {taskinstance.py:1979} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: currencies_exchangerate_hourly.build_currency_analytics scheduled__2026-02-18T15:00:00+00:00 [queued]>
+[2026-02-18T16:37:45.496+0000] {taskinstance.py:1979} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: currencies_exchangerate_hourly.build_currency_analytics scheduled__2026-02-18T15:00:00+00:00 [queued]>
+[2026-02-18T16:37:45.509+0000] {taskinstance.py:2193} INFO - Starting attempt 1 of 2
+[2026-02-18T16:37:45.615+0000] {taskinstance.py:2217} INFO - Executing <Task(PythonOperator): build_currency_analytics> on 2026-02-18 15:00:00+00:00
+[2026-02-18T16:37:45.705+0000] {standard_task_runner.py:60} INFO - Started process 12856 to run task
+[2026-02-18T16:37:45.730+0000] {standard_task_runner.py:87} INFO - Running: ['***', 'tasks', 'run', 'currencies_exchangerate_hourly', 'build_currency_analytics', 'scheduled__2026-02-18T15:00:00+00:00', '--job-id', '567', '--raw', '--subdir', 'DAGS_FOLDER/currencies_exchangerate_dag.py', '--cfg-path', '/tmp/tmpwo_b7vym']
+[2026-02-18T16:37:45.738+0000] {standard_task_runner.py:88} INFO - Job 567: Subtask build_currency_analytics
+[2026-02-18T16:37:46.739+0000] {task_command.py:423} INFO - Running <TaskInstance: currencies_exchangerate_hourly.build_currency_analytics scheduled__2026-02-18T15:00:00+00:00 [running]> on host 6f91385f1a95
+[2026-02-18T16:37:49.364+0000] {taskinstance.py:2513} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='currencies_exchangerate_hourly' AIRFLOW_CTX_TASK_ID='build_currency_analytics' AIRFLOW_CTX_EXECUTION_DATE='2026-02-18T15:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-02-18T15:00:00+00:00'
+[2026-02-18T16:37:49.538+0000] {base.py:83} INFO - Using connection ID 'market_postgres' for task execution.
+[2026-02-18T16:37:49.589+0000] {sql.py:457} INFO - Running statement: 
+INSERT INTO currencies_analytics (
+    base_currency,
+    quote_currency,
+    rate_ts,
+    last_rate,
+    change_1h,
+    change_24h,
+    change_1h_pct,
+    change_24h_pct,
+    min_24h,
+    max_24h,
+    volatility_24h,
+    trend
+)
+WITH base AS (
+    SELECT
+        base_currency,
+        quote_currency,
+        rate,
+        rate_ts,
+        LAG(rate, 1) OVER w AS rate_1h_ago,
+        LAG(rate, 24) OVER w AS rate_24h_ago
+    FROM currencies_hourly
+    WINDOW w AS (
+        PARTITION BY base_currency, quote_currency
+        ORDER BY rate_ts
+    )
+),
+latest AS (
+    SELECT DISTINCT ON (base_currency, quote_currency)
+        base_currency,
+        quote_currency,
+        rate_ts,
+        rate AS last_rate,
+        rate_1h_ago,
+        rate_24h_ago
+    FROM base
+    ORDER BY base_currency, quote_currency, rate_ts DESC
+),
+stats AS (
+    SELECT
+        base_currency,
+        quote_currency,
+        MIN(rate) AS min_24h,
+        MAX(rate) AS max_24h,
+        STDDEV(rate) AS volatility_24h
+    FROM currencies_hourly
+    WHERE rate_ts >= now() - interval '24 hours'
+    GROUP BY base_currency, quote_currency
+)
+SELECT
+    l.base_currency,
+    l.quote_currency,
+    l.rate_ts,
+    l.last_rate,
+    (l.last_rate - l.rate_1h_ago) AS change_1h,
+    (l.last_rate - l.rate_24h_ago) AS change_24h,
+    CASE
+        WHEN l.rate_1h_ago IS NOT NULL AND l.rate_1h_ago != 0
+        THEN (l.last_rate - l.rate_1h_ago) / l.rate_1h_ago * 100
+    END AS change_1h_pct,
+    CASE
+        WHEN l.rate_24h_ago IS NOT NULL AND l.rate_24h_ago != 0
+        THEN (l.last_rate - l.rate_24h_ago) / l.rate_24h_ago * 100
+    END AS change_24h_pct,
+    s.min_24h,
+    s.max_24h,
+    s.volatility_24h,
+    CASE
+        WHEN l.rate_1h_ago IS NULL THEN 'FLAT'
+        WHEN l.last_rate > l.rate_1h_ago THEN 'UP'
+        WHEN l.last_rate < l.rate_1h_ago THEN 'DOWN'
+        ELSE 'FLAT'
+    END AS trend
+FROM latest l
+JOIN stats s
+    ON l.base_currency = s.base_currency
+    AND l.quote_currency = s.quote_currency
+ON CONFLICT (base_currency, quote_currency, rate_ts)
+DO UPDATE SET
+    last_rate = EXCLUDED.last_rate,
+    change_1h = EXCLUDED.change_1h,
+    change_24h = EXCLUDED.change_24h,
+    change_1h_pct = EXCLUDED.change_1h_pct,
+    change_24h_pct = EXCLUDED.change_24h_pct,
+    min_24h = EXCLUDED.min_24h,
+    max_24h = EXCLUDED.max_24h,
+    volatility_24h = EXCLUDED.volatility_24h,
+    trend = EXCLUDED.trend;
+, parameters: None
+[2026-02-18T16:37:49.750+0000] {sql.py:466} INFO - Rows affected: 10
+[2026-02-18T16:37:49.778+0000] {build_currency_analytics.py:104} INFO - Currency analytics with percentages and trend updated
+[2026-02-18T16:37:49.784+0000] {python.py:202} INFO - Done. Returned value was: None
+[2026-02-18T16:37:49.944+0000] {taskinstance.py:1149} INFO - Marking task as SUCCESS. dag_id=currencies_exchangerate_hourly, task_id=build_currency_analytics, execution_date=20260218T150000, start_date=20260218T163745, end_date=20260218T163749
+[2026-02-18T16:37:50.474+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 0
+[2026-02-18T16:37:50.825+0000] {taskinstance.py:3312} INFO - 0 downstream tasks scheduled from follow-on schedule check

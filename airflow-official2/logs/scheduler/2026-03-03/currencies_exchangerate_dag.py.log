@@ -1,0 +1,154 @@
+[2026-03-03T10:20:32.586+0000] {processor.py:161} INFO - Started process (PID=50) to work on /opt/airflow/dags/currencies_exchangerate_dag.py
+[2026-03-03T10:20:32.588+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/currencies_exchangerate_dag.py for tasks to queue
+[2026-03-03T10:20:32.591+0000] {logging_mixin.py:188} INFO - [2026-03-03T10:20:32.590+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/currencies_exchangerate_dag.py
+[2026-03-03T10:20:32.625+0000] {processor.py:840} INFO - DAG(s) 'currencies_exchangerate_hourly' retrieved from /opt/airflow/dags/currencies_exchangerate_dag.py
+[2026-03-03T10:20:32.669+0000] {logging_mixin.py:188} INFO - [2026-03-03T10:20:32.669+0000] {dag.py:3047} INFO - Sync 1 DAGs
+[2026-03-03T10:20:32.696+0000] {logging_mixin.py:188} INFO - [2026-03-03T10:20:32.695+0000] {dag.py:3834} INFO - Setting next_dagrun for currencies_exchangerate_hourly to 2026-03-03 09:00:00+00:00, run_after=2026-03-03 10:00:00+00:00
+[2026-03-03T10:20:32.720+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/currencies_exchangerate_dag.py took 0.139 seconds
+[2026-03-03T10:21:02.757+0000] {processor.py:161} INFO - Started process (PID=57) to work on /opt/airflow/dags/currencies_exchangerate_dag.py
+[2026-03-03T10:21:02.758+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/currencies_exchangerate_dag.py for tasks to queue
+[2026-03-03T10:21:02.761+0000] {logging_mixin.py:188} INFO - [2026-03-03T10:21:02.760+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/currencies_exchangerate_dag.py
+[2026-03-03T10:21:02.801+0000] {processor.py:840} INFO - DAG(s) 'currencies_exchangerate_hourly' retrieved from /opt/airflow/dags/currencies_exchangerate_dag.py
+[2026-03-03T10:21:02.820+0000] {logging_mixin.py:188} INFO - [2026-03-03T10:21:02.820+0000] {dag.py:3047} INFO - Sync 1 DAGs
+[2026-03-03T10:21:02.857+0000] {logging_mixin.py:188} INFO - [2026-03-03T10:21:02.857+0000] {dag.py:3834} INFO - Setting next_dagrun for currencies_exchangerate_hourly to 2026-03-03 10:00:00+00:00, run_after=2026-03-03 11:00:00+00:00
+[2026-03-03T10:21:02.890+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/currencies_exchangerate_dag.py took 0.138 seconds
+[2026-03-03T10:21:33.009+0000] {processor.py:161} INFO - Started process (PID=64) to work on /opt/airflow/dags/currencies_exchangerate_dag.py
+[2026-03-03T10:21:33.010+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/currencies_exchangerate_dag.py for tasks to queue
+[2026-03-03T10:21:33.015+0000] {logging_mixin.py:188} INFO - [2026-03-03T10:21:33.015+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/currencies_exchangerate_dag.py
+[2026-03-03T10:21:33.054+0000] {processor.py:840} INFO - DAG(s) 'currencies_exchangerate_hourly' retrieved from /opt/airflow/dags/currencies_exchangerate_dag.py
+[2026-03-03T10:21:33.236+0000] {logging_mixin.py:188} INFO - [2026-03-03T10:21:33.236+0000] {dag.py:3047} INFO - Sync 1 DAGs
+[2026-03-03T10:21:33.273+0000] {logging_mixin.py:188} INFO - [2026-03-03T10:21:33.273+0000] {dag.py:3834} INFO - Setting next_dagrun for currencies_exchangerate_hourly to 2026-03-03 10:00:00+00:00, run_after=2026-03-03 11:00:00+00:00
+[2026-03-03T10:21:33.305+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/currencies_exchangerate_dag.py took 0.301 seconds
+[2026-03-03T10:22:03.492+0000] {processor.py:161} INFO - Started process (PID=71) to work on /opt/airflow/dags/currencies_exchangerate_dag.py
+[2026-03-03T10:22:03.494+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/currencies_exchangerate_dag.py for tasks to queue
+[2026-03-03T10:22:03.498+0000] {logging_mixin.py:188} INFO - [2026-03-03T10:22:03.498+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/currencies_exchangerate_dag.py
+[2026-03-03T10:22:03.545+0000] {processor.py:840} INFO - DAG(s) 'currencies_exchangerate_hourly' retrieved from /opt/airflow/dags/currencies_exchangerate_dag.py
+[2026-03-03T10:22:03.591+0000] {logging_mixin.py:188} INFO - [2026-03-03T10:22:03.590+0000] {dag.py:3047} INFO - Sync 1 DAGs
+[2026-03-03T10:22:03.639+0000] {logging_mixin.py:188} INFO - [2026-03-03T10:22:03.639+0000] {dag.py:3834} INFO - Setting next_dagrun for currencies_exchangerate_hourly to 2026-03-03 10:00:00+00:00, run_after=2026-03-03 11:00:00+00:00
+[2026-03-03T10:22:03.672+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/currencies_exchangerate_dag.py took 0.186 seconds
+[2026-03-03T10:22:33.852+0000] {processor.py:161} INFO - Started process (PID=78) to work on /opt/airflow/dags/currencies_exchangerate_dag.py
+[2026-03-03T10:22:33.854+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/currencies_exchangerate_dag.py for tasks to queue
+[2026-03-03T10:22:33.857+0000] {logging_mixin.py:188} INFO - [2026-03-03T10:22:33.857+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/currencies_exchangerate_dag.py
+[2026-03-03T10:22:33.899+0000] {processor.py:840} INFO - DAG(s) 'currencies_exchangerate_hourly' retrieved from /opt/airflow/dags/currencies_exchangerate_dag.py
+[2026-03-03T10:22:33.948+0000] {logging_mixin.py:188} INFO - [2026-03-03T10:22:33.947+0000] {dag.py:3047} INFO - Sync 1 DAGs
+[2026-03-03T10:22:33.984+0000] {logging_mixin.py:188} INFO - [2026-03-03T10:22:33.983+0000] {dag.py:3834} INFO - Setting next_dagrun for currencies_exchangerate_hourly to 2026-03-03 10:00:00+00:00, run_after=2026-03-03 11:00:00+00:00
+[2026-03-03T10:22:34.014+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/currencies_exchangerate_dag.py took 0.169 seconds
+[2026-03-03T10:23:04.193+0000] {processor.py:161} INFO - Started process (PID=85) to work on /opt/airflow/dags/currencies_exchangerate_dag.py
+[2026-03-03T10:23:04.196+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/currencies_exchangerate_dag.py for tasks to queue
+[2026-03-03T10:23:04.199+0000] {logging_mixin.py:188} INFO - [2026-03-03T10:23:04.198+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/currencies_exchangerate_dag.py
+[2026-03-03T10:23:04.237+0000] {processor.py:840} INFO - DAG(s) 'currencies_exchangerate_hourly' retrieved from /opt/airflow/dags/currencies_exchangerate_dag.py
+[2026-03-03T10:23:04.279+0000] {logging_mixin.py:188} INFO - [2026-03-03T10:23:04.279+0000] {dag.py:3047} INFO - Sync 1 DAGs
+[2026-03-03T10:23:04.316+0000] {logging_mixin.py:188} INFO - [2026-03-03T10:23:04.316+0000] {dag.py:3834} INFO - Setting next_dagrun for currencies_exchangerate_hourly to 2026-03-03 10:00:00+00:00, run_after=2026-03-03 11:00:00+00:00
+[2026-03-03T10:23:04.348+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/currencies_exchangerate_dag.py took 0.160 seconds
+[2026-03-03T10:23:34.520+0000] {processor.py:161} INFO - Started process (PID=98) to work on /opt/airflow/dags/currencies_exchangerate_dag.py
+[2026-03-03T10:23:34.521+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/currencies_exchangerate_dag.py for tasks to queue
+[2026-03-03T10:23:34.523+0000] {logging_mixin.py:188} INFO - [2026-03-03T10:23:34.523+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/currencies_exchangerate_dag.py
+[2026-03-03T10:23:34.564+0000] {processor.py:840} INFO - DAG(s) 'currencies_exchangerate_hourly' retrieved from /opt/airflow/dags/currencies_exchangerate_dag.py
+[2026-03-03T10:23:34.608+0000] {logging_mixin.py:188} INFO - [2026-03-03T10:23:34.607+0000] {dag.py:3047} INFO - Sync 1 DAGs
+[2026-03-03T10:23:34.650+0000] {logging_mixin.py:188} INFO - [2026-03-03T10:23:34.650+0000] {dag.py:3834} INFO - Setting next_dagrun for currencies_exchangerate_hourly to 2026-03-03 10:00:00+00:00, run_after=2026-03-03 11:00:00+00:00
+[2026-03-03T10:23:34.677+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/currencies_exchangerate_dag.py took 0.163 seconds
+[2026-03-03T10:24:04.851+0000] {processor.py:161} INFO - Started process (PID=105) to work on /opt/airflow/dags/currencies_exchangerate_dag.py
+[2026-03-03T10:24:04.853+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/currencies_exchangerate_dag.py for tasks to queue
+[2026-03-03T10:24:04.856+0000] {logging_mixin.py:188} INFO - [2026-03-03T10:24:04.856+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/currencies_exchangerate_dag.py
+[2026-03-03T10:24:04.897+0000] {processor.py:840} INFO - DAG(s) 'currencies_exchangerate_hourly' retrieved from /opt/airflow/dags/currencies_exchangerate_dag.py
+[2026-03-03T10:24:04.939+0000] {logging_mixin.py:188} INFO - [2026-03-03T10:24:04.938+0000] {dag.py:3047} INFO - Sync 1 DAGs
+[2026-03-03T10:24:04.979+0000] {logging_mixin.py:188} INFO - [2026-03-03T10:24:04.978+0000] {dag.py:3834} INFO - Setting next_dagrun for currencies_exchangerate_hourly to 2026-03-03 10:00:00+00:00, run_after=2026-03-03 11:00:00+00:00
+[2026-03-03T10:24:05.012+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/currencies_exchangerate_dag.py took 0.166 seconds
+[2026-03-03T10:24:35.185+0000] {processor.py:161} INFO - Started process (PID=112) to work on /opt/airflow/dags/currencies_exchangerate_dag.py
+[2026-03-03T10:24:35.186+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/currencies_exchangerate_dag.py for tasks to queue
+[2026-03-03T10:24:35.188+0000] {logging_mixin.py:188} INFO - [2026-03-03T10:24:35.188+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/currencies_exchangerate_dag.py
+[2026-03-03T10:24:35.229+0000] {processor.py:840} INFO - DAG(s) 'currencies_exchangerate_hourly' retrieved from /opt/airflow/dags/currencies_exchangerate_dag.py
+[2026-03-03T10:24:35.271+0000] {logging_mixin.py:188} INFO - [2026-03-03T10:24:35.271+0000] {dag.py:3047} INFO - Sync 1 DAGs
+[2026-03-03T10:24:35.305+0000] {logging_mixin.py:188} INFO - [2026-03-03T10:24:35.305+0000] {dag.py:3834} INFO - Setting next_dagrun for currencies_exchangerate_hourly to 2026-03-03 10:00:00+00:00, run_after=2026-03-03 11:00:00+00:00
+[2026-03-03T10:24:35.336+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/currencies_exchangerate_dag.py took 0.156 seconds
+[2026-03-03T17:09:24.397+0000] {processor.py:161} INFO - Started process (PID=50) to work on /opt/airflow/dags/currencies_exchangerate_dag.py
+[2026-03-03T17:09:24.399+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/currencies_exchangerate_dag.py for tasks to queue
+[2026-03-03T17:09:24.401+0000] {logging_mixin.py:188} INFO - [2026-03-03T17:09:24.401+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/currencies_exchangerate_dag.py
+[2026-03-03T17:09:24.435+0000] {processor.py:840} INFO - DAG(s) 'currencies_exchangerate_hourly' retrieved from /opt/airflow/dags/currencies_exchangerate_dag.py
+[2026-03-03T17:09:24.465+0000] {logging_mixin.py:188} INFO - [2026-03-03T17:09:24.464+0000] {dag.py:3047} INFO - Sync 1 DAGs
+[2026-03-03T17:09:24.492+0000] {logging_mixin.py:188} INFO - [2026-03-03T17:09:24.491+0000] {dag.py:3834} INFO - Setting next_dagrun for currencies_exchangerate_hourly to 2026-03-03 17:00:00+00:00, run_after=2026-03-03 18:00:00+00:00
+[2026-03-03T17:09:24.516+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/currencies_exchangerate_dag.py took 0.123 seconds
+[2026-03-03T17:09:54.590+0000] {processor.py:161} INFO - Started process (PID=61) to work on /opt/airflow/dags/currencies_exchangerate_dag.py
+[2026-03-03T17:09:54.592+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/currencies_exchangerate_dag.py for tasks to queue
+[2026-03-03T17:09:54.595+0000] {logging_mixin.py:188} INFO - [2026-03-03T17:09:54.594+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/currencies_exchangerate_dag.py
+[2026-03-03T17:09:54.640+0000] {processor.py:840} INFO - DAG(s) 'currencies_exchangerate_hourly' retrieved from /opt/airflow/dags/currencies_exchangerate_dag.py
+[2026-03-03T17:09:54.842+0000] {logging_mixin.py:188} INFO - [2026-03-03T17:09:54.841+0000] {dag.py:3047} INFO - Sync 1 DAGs
+[2026-03-03T17:09:54.879+0000] {logging_mixin.py:188} INFO - [2026-03-03T17:09:54.879+0000] {dag.py:3834} INFO - Setting next_dagrun for currencies_exchangerate_hourly to 2026-03-03 17:00:00+00:00, run_after=2026-03-03 18:00:00+00:00
+[2026-03-03T17:09:54.911+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/currencies_exchangerate_dag.py took 0.326 seconds
+[2026-03-03T17:10:25.092+0000] {processor.py:161} INFO - Started process (PID=68) to work on /opt/airflow/dags/currencies_exchangerate_dag.py
+[2026-03-03T17:10:25.095+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/currencies_exchangerate_dag.py for tasks to queue
+[2026-03-03T17:10:25.100+0000] {logging_mixin.py:188} INFO - [2026-03-03T17:10:25.100+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/currencies_exchangerate_dag.py
+[2026-03-03T17:10:25.138+0000] {processor.py:840} INFO - DAG(s) 'currencies_exchangerate_hourly' retrieved from /opt/airflow/dags/currencies_exchangerate_dag.py
+[2026-03-03T17:10:25.178+0000] {logging_mixin.py:188} INFO - [2026-03-03T17:10:25.177+0000] {dag.py:3047} INFO - Sync 1 DAGs
+[2026-03-03T17:10:25.216+0000] {logging_mixin.py:188} INFO - [2026-03-03T17:10:25.216+0000] {dag.py:3834} INFO - Setting next_dagrun for currencies_exchangerate_hourly to 2026-03-03 17:00:00+00:00, run_after=2026-03-03 18:00:00+00:00
+[2026-03-03T17:10:25.248+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/currencies_exchangerate_dag.py took 0.162 seconds
+[2026-03-03T17:10:55.419+0000] {processor.py:161} INFO - Started process (PID=75) to work on /opt/airflow/dags/currencies_exchangerate_dag.py
+[2026-03-03T17:10:55.421+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/currencies_exchangerate_dag.py for tasks to queue
+[2026-03-03T17:10:55.424+0000] {logging_mixin.py:188} INFO - [2026-03-03T17:10:55.424+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/currencies_exchangerate_dag.py
+[2026-03-03T17:10:55.461+0000] {processor.py:840} INFO - DAG(s) 'currencies_exchangerate_hourly' retrieved from /opt/airflow/dags/currencies_exchangerate_dag.py
+[2026-03-03T17:10:55.502+0000] {logging_mixin.py:188} INFO - [2026-03-03T17:10:55.501+0000] {dag.py:3047} INFO - Sync 1 DAGs
+[2026-03-03T17:10:55.542+0000] {logging_mixin.py:188} INFO - [2026-03-03T17:10:55.542+0000] {dag.py:3834} INFO - Setting next_dagrun for currencies_exchangerate_hourly to 2026-03-03 17:00:00+00:00, run_after=2026-03-03 18:00:00+00:00
+[2026-03-03T17:10:55.573+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/currencies_exchangerate_dag.py took 0.160 seconds
+[2026-03-03T17:11:25.745+0000] {processor.py:161} INFO - Started process (PID=81) to work on /opt/airflow/dags/currencies_exchangerate_dag.py
+[2026-03-03T17:11:25.749+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/currencies_exchangerate_dag.py for tasks to queue
+[2026-03-03T17:11:25.752+0000] {logging_mixin.py:188} INFO - [2026-03-03T17:11:25.752+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/currencies_exchangerate_dag.py
+[2026-03-03T17:11:25.791+0000] {processor.py:840} INFO - DAG(s) 'currencies_exchangerate_hourly' retrieved from /opt/airflow/dags/currencies_exchangerate_dag.py
+[2026-03-03T17:11:25.834+0000] {logging_mixin.py:188} INFO - [2026-03-03T17:11:25.833+0000] {dag.py:3047} INFO - Sync 1 DAGs
+[2026-03-03T17:11:25.872+0000] {logging_mixin.py:188} INFO - [2026-03-03T17:11:25.872+0000] {dag.py:3834} INFO - Setting next_dagrun for currencies_exchangerate_hourly to 2026-03-03 17:00:00+00:00, run_after=2026-03-03 18:00:00+00:00
+[2026-03-03T17:11:25.905+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/currencies_exchangerate_dag.py took 0.166 seconds
+[2026-03-03T17:11:56.078+0000] {processor.py:161} INFO - Started process (PID=87) to work on /opt/airflow/dags/currencies_exchangerate_dag.py
+[2026-03-03T17:11:56.081+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/currencies_exchangerate_dag.py for tasks to queue
+[2026-03-03T17:11:56.084+0000] {logging_mixin.py:188} INFO - [2026-03-03T17:11:56.083+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/currencies_exchangerate_dag.py
+[2026-03-03T17:11:56.128+0000] {processor.py:840} INFO - DAG(s) 'currencies_exchangerate_hourly' retrieved from /opt/airflow/dags/currencies_exchangerate_dag.py
+[2026-03-03T17:11:56.177+0000] {logging_mixin.py:188} INFO - [2026-03-03T17:11:56.176+0000] {dag.py:3047} INFO - Sync 1 DAGs
+[2026-03-03T17:11:56.219+0000] {logging_mixin.py:188} INFO - [2026-03-03T17:11:56.219+0000] {dag.py:3834} INFO - Setting next_dagrun for currencies_exchangerate_hourly to 2026-03-03 17:00:00+00:00, run_after=2026-03-03 18:00:00+00:00
+[2026-03-03T17:11:56.252+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/currencies_exchangerate_dag.py took 0.180 seconds
+[2026-03-03T17:12:26.426+0000] {processor.py:161} INFO - Started process (PID=94) to work on /opt/airflow/dags/currencies_exchangerate_dag.py
+[2026-03-03T17:12:26.429+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/currencies_exchangerate_dag.py for tasks to queue
+[2026-03-03T17:12:26.433+0000] {logging_mixin.py:188} INFO - [2026-03-03T17:12:26.433+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/currencies_exchangerate_dag.py
+[2026-03-03T17:12:26.476+0000] {processor.py:840} INFO - DAG(s) 'currencies_exchangerate_hourly' retrieved from /opt/airflow/dags/currencies_exchangerate_dag.py
+[2026-03-03T17:12:26.517+0000] {logging_mixin.py:188} INFO - [2026-03-03T17:12:26.516+0000] {dag.py:3047} INFO - Sync 1 DAGs
+[2026-03-03T17:12:26.556+0000] {logging_mixin.py:188} INFO - [2026-03-03T17:12:26.556+0000] {dag.py:3834} INFO - Setting next_dagrun for currencies_exchangerate_hourly to 2026-03-03 17:00:00+00:00, run_after=2026-03-03 18:00:00+00:00
+[2026-03-03T17:12:26.585+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/currencies_exchangerate_dag.py took 0.164 seconds
+[2026-03-03T17:12:56.753+0000] {processor.py:161} INFO - Started process (PID=101) to work on /opt/airflow/dags/currencies_exchangerate_dag.py
+[2026-03-03T17:12:56.755+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/currencies_exchangerate_dag.py for tasks to queue
+[2026-03-03T17:12:56.758+0000] {logging_mixin.py:188} INFO - [2026-03-03T17:12:56.758+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/currencies_exchangerate_dag.py
+[2026-03-03T17:12:56.801+0000] {processor.py:840} INFO - DAG(s) 'currencies_exchangerate_hourly' retrieved from /opt/airflow/dags/currencies_exchangerate_dag.py
+[2026-03-03T17:12:56.843+0000] {logging_mixin.py:188} INFO - [2026-03-03T17:12:56.843+0000] {dag.py:3047} INFO - Sync 1 DAGs
+[2026-03-03T17:12:56.884+0000] {logging_mixin.py:188} INFO - [2026-03-03T17:12:56.883+0000] {dag.py:3834} INFO - Setting next_dagrun for currencies_exchangerate_hourly to 2026-03-03 17:00:00+00:00, run_after=2026-03-03 18:00:00+00:00
+[2026-03-03T17:12:56.919+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/currencies_exchangerate_dag.py took 0.171 seconds
+[2026-03-03T17:13:27.089+0000] {processor.py:161} INFO - Started process (PID=108) to work on /opt/airflow/dags/currencies_exchangerate_dag.py
+[2026-03-03T17:13:27.092+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/currencies_exchangerate_dag.py for tasks to queue
+[2026-03-03T17:13:27.095+0000] {logging_mixin.py:188} INFO - [2026-03-03T17:13:27.095+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/currencies_exchangerate_dag.py
+[2026-03-03T17:13:27.134+0000] {processor.py:840} INFO - DAG(s) 'currencies_exchangerate_hourly' retrieved from /opt/airflow/dags/currencies_exchangerate_dag.py
+[2026-03-03T17:13:27.177+0000] {logging_mixin.py:188} INFO - [2026-03-03T17:13:27.176+0000] {dag.py:3047} INFO - Sync 1 DAGs
+[2026-03-03T17:13:27.222+0000] {logging_mixin.py:188} INFO - [2026-03-03T17:13:27.222+0000] {dag.py:3834} INFO - Setting next_dagrun for currencies_exchangerate_hourly to 2026-03-03 17:00:00+00:00, run_after=2026-03-03 18:00:00+00:00
+[2026-03-03T17:13:27.256+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/currencies_exchangerate_dag.py took 0.172 seconds
+[2026-03-03T17:13:57.435+0000] {processor.py:161} INFO - Started process (PID=115) to work on /opt/airflow/dags/currencies_exchangerate_dag.py
+[2026-03-03T17:13:57.436+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/currencies_exchangerate_dag.py for tasks to queue
+[2026-03-03T17:13:57.439+0000] {logging_mixin.py:188} INFO - [2026-03-03T17:13:57.439+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/currencies_exchangerate_dag.py
+[2026-03-03T17:13:57.482+0000] {processor.py:840} INFO - DAG(s) 'currencies_exchangerate_hourly' retrieved from /opt/airflow/dags/currencies_exchangerate_dag.py
+[2026-03-03T17:13:57.527+0000] {logging_mixin.py:188} INFO - [2026-03-03T17:13:57.527+0000] {dag.py:3047} INFO - Sync 1 DAGs
+[2026-03-03T17:13:57.569+0000] {logging_mixin.py:188} INFO - [2026-03-03T17:13:57.569+0000] {dag.py:3834} INFO - Setting next_dagrun for currencies_exchangerate_hourly to 2026-03-03 17:00:00+00:00, run_after=2026-03-03 18:00:00+00:00
+[2026-03-03T17:13:57.603+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/currencies_exchangerate_dag.py took 0.175 seconds
+[2026-03-03T17:14:27.775+0000] {processor.py:161} INFO - Started process (PID=122) to work on /opt/airflow/dags/currencies_exchangerate_dag.py
+[2026-03-03T17:14:27.778+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/currencies_exchangerate_dag.py for tasks to queue
+[2026-03-03T17:14:27.782+0000] {logging_mixin.py:188} INFO - [2026-03-03T17:14:27.781+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/currencies_exchangerate_dag.py
+[2026-03-03T17:14:27.824+0000] {processor.py:840} INFO - DAG(s) 'currencies_exchangerate_hourly' retrieved from /opt/airflow/dags/currencies_exchangerate_dag.py
+[2026-03-03T17:14:27.868+0000] {logging_mixin.py:188} INFO - [2026-03-03T17:14:27.868+0000] {dag.py:3047} INFO - Sync 1 DAGs
+[2026-03-03T17:14:27.908+0000] {logging_mixin.py:188} INFO - [2026-03-03T17:14:27.908+0000] {dag.py:3834} INFO - Setting next_dagrun for currencies_exchangerate_hourly to 2026-03-03 17:00:00+00:00, run_after=2026-03-03 18:00:00+00:00
+[2026-03-03T17:14:27.945+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/currencies_exchangerate_dag.py took 0.175 seconds
+[2026-03-03T17:14:58.124+0000] {processor.py:161} INFO - Started process (PID=129) to work on /opt/airflow/dags/currencies_exchangerate_dag.py
+[2026-03-03T17:14:58.127+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/currencies_exchangerate_dag.py for tasks to queue
+[2026-03-03T17:14:58.130+0000] {logging_mixin.py:188} INFO - [2026-03-03T17:14:58.130+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/currencies_exchangerate_dag.py
+[2026-03-03T17:14:58.168+0000] {processor.py:840} INFO - DAG(s) 'currencies_exchangerate_hourly' retrieved from /opt/airflow/dags/currencies_exchangerate_dag.py
+[2026-03-03T17:14:58.210+0000] {logging_mixin.py:188} INFO - [2026-03-03T17:14:58.209+0000] {dag.py:3047} INFO - Sync 1 DAGs
+[2026-03-03T17:14:58.250+0000] {logging_mixin.py:188} INFO - [2026-03-03T17:14:58.250+0000] {dag.py:3834} INFO - Setting next_dagrun for currencies_exchangerate_hourly to 2026-03-03 17:00:00+00:00, run_after=2026-03-03 18:00:00+00:00
+[2026-03-03T17:14:58.285+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/currencies_exchangerate_dag.py took 0.167 seconds
+[2026-03-03T17:15:28.460+0000] {processor.py:161} INFO - Started process (PID=136) to work on /opt/airflow/dags/currencies_exchangerate_dag.py
+[2026-03-03T17:15:28.464+0000] {processor.py:830} INFO - Processing file /opt/airflow/dags/currencies_exchangerate_dag.py for tasks to queue
+[2026-03-03T17:15:28.469+0000] {logging_mixin.py:188} INFO - [2026-03-03T17:15:28.467+0000] {dagbag.py:540} INFO - Filling up the DagBag from /opt/airflow/dags/currencies_exchangerate_dag.py
+[2026-03-03T17:15:28.512+0000] {processor.py:840} INFO - DAG(s) 'currencies_exchangerate_hourly' retrieved from /opt/airflow/dags/currencies_exchangerate_dag.py
+[2026-03-03T17:15:28.558+0000] {logging_mixin.py:188} INFO - [2026-03-03T17:15:28.558+0000] {dag.py:3047} INFO - Sync 1 DAGs
+[2026-03-03T17:15:28.597+0000] {logging_mixin.py:188} INFO - [2026-03-03T17:15:28.596+0000] {dag.py:3834} INFO - Setting next_dagrun for currencies_exchangerate_hourly to 2026-03-03 17:00:00+00:00, run_after=2026-03-03 18:00:00+00:00
+[2026-03-03T17:15:28.628+0000] {processor.py:183} INFO - Processing /opt/airflow/dags/currencies_exchangerate_dag.py took 0.173 seconds

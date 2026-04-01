@@ -1,0 +1,31 @@
+[2026-03-02T11:48:20.792+0000] {taskinstance.py:1979} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: currencies_exchangerate_hourly.load_exchange_rates manual__2026-03-02T11:48:19.778357+00:00 [queued]>
+[2026-03-02T11:48:20.802+0000] {taskinstance.py:1979} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: currencies_exchangerate_hourly.load_exchange_rates manual__2026-03-02T11:48:19.778357+00:00 [queued]>
+[2026-03-02T11:48:20.803+0000] {taskinstance.py:2193} INFO - Starting attempt 1 of 2
+[2026-03-02T11:48:20.822+0000] {taskinstance.py:2217} INFO - Executing <Task(PythonOperator): load_exchange_rates> on 2026-03-02 11:48:19.778357+00:00
+[2026-03-02T11:48:20.829+0000] {standard_task_runner.py:60} INFO - Started process 288 to run task
+[2026-03-02T11:48:20.833+0000] {standard_task_runner.py:87} INFO - Running: ['***', 'tasks', 'run', 'currencies_exchangerate_hourly', 'load_exchange_rates', 'manual__2026-03-02T11:48:19.778357+00:00', '--job-id', '42', '--raw', '--subdir', 'DAGS_FOLDER/currencies_exchangerate_dag.py', '--cfg-path', '/tmp/tmpdfnmhu21']
+[2026-03-02T11:48:20.835+0000] {standard_task_runner.py:88} INFO - Job 42: Subtask load_exchange_rates
+[2026-03-02T11:48:20.882+0000] {task_command.py:423} INFO - Running <TaskInstance: currencies_exchangerate_hourly.load_exchange_rates manual__2026-03-02T11:48:19.778357+00:00 [running]> on host 3ba0ef98611d
+[2026-03-02T11:48:20.962+0000] {taskinstance.py:2513} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='currencies_exchangerate_hourly' AIRFLOW_CTX_TASK_ID='load_exchange_rates' AIRFLOW_CTX_EXECUTION_DATE='2026-03-02T11:48:19.778357+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-03-02T11:48:19.778357+00:00'
+[2026-03-02T11:48:20.963+0000] {load_currencies_exchangerate.py:19} INFO - Fetching exchange rates for USD
+[2026-03-02T11:48:20.970+0000] {taskinstance.py:2731} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/models/taskinstance.py", line 444, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/models/taskinstance.py", line 414, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/operators/python.py", line 200, in execute
+    return_value = self.execute_callable()
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/operators/python.py", line 217, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+  File "/opt/airflow/backend/src/loaders/load_currencies_exchangerate.py", line 21, in load_exchange_rates
+    rates = get_exchange_rates(
+  File "/opt/airflow/backend/src/api/exchangerate.py", line 13, in get_exchange_rates
+    app_id = Variable.get("OPENEXCHANGE_APP_ID")
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/models/variable.py", line 143, in get
+    raise KeyError(f"Variable {key} does not exist")
+KeyError: 'Variable OPENEXCHANGE_APP_ID does not exist'
+[2026-03-02T11:48:20.980+0000] {taskinstance.py:1149} INFO - Marking task as UP_FOR_RETRY. dag_id=currencies_exchangerate_hourly, task_id=load_exchange_rates, execution_date=20260302T114819, start_date=20260302T114820, end_date=20260302T114820
+[2026-03-02T11:48:20.992+0000] {standard_task_runner.py:107} ERROR - Failed to execute job 42 for task load_exchange_rates ('Variable OPENEXCHANGE_APP_ID does not exist'; 288)
+[2026-03-02T11:48:21.005+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 1
+[2026-03-02T11:48:21.029+0000] {taskinstance.py:3312} INFO - 0 downstream tasks scheduled from follow-on schedule check

@@ -1,0 +1,36 @@
+[2025-12-21T14:24:20.739+0000] {taskinstance.py:1979} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: currencies_exchangerate_hourly.load_exchange_rates manual__2025-12-21T14:24:16.174808+00:00 [queued]>
+[2025-12-21T14:24:20.777+0000] {taskinstance.py:1979} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: currencies_exchangerate_hourly.load_exchange_rates manual__2025-12-21T14:24:16.174808+00:00 [queued]>
+[2025-12-21T14:24:20.782+0000] {taskinstance.py:2193} INFO - Starting attempt 1 of 1
+[2025-12-21T14:24:21.027+0000] {taskinstance.py:2217} INFO - Executing <Task(PythonOperator): load_exchange_rates> on 2025-12-21 14:24:16.174808+00:00
+[2025-12-21T14:24:21.080+0000] {standard_task_runner.py:87} INFO - Running: ['***', 'tasks', 'run', 'currencies_exchangerate_hourly', 'load_exchange_rates', 'manual__2025-12-21T14:24:16.174808+00:00', '--job-id', '84', '--raw', '--subdir', 'DAGS_FOLDER/currencies_exchangerate_dag.py', '--cfg-path', '/tmp/tmp1_8zg0uz']
+[2025-12-21T14:24:21.089+0000] {standard_task_runner.py:88} INFO - Job 84: Subtask load_exchange_rates
+[2025-12-21T14:24:21.067+0000] {standard_task_runner.py:60} INFO - Started process 98 to run task
+[2025-12-21T14:24:21.439+0000] {task_command.py:423} INFO - Running <TaskInstance: currencies_exchangerate_hourly.load_exchange_rates manual__2025-12-21T14:24:16.174808+00:00 [running]> on host 55681ddf2e9f
+[2025-12-21T14:24:22.408+0000] {taskinstance.py:2513} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='currencies_exchangerate_hourly' AIRFLOW_CTX_TASK_ID='load_exchange_rates' AIRFLOW_CTX_EXECUTION_DATE='2025-12-21T14:24:16.174808+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2025-12-21T14:24:16.174808+00:00'
+[2025-12-21T14:24:34.576+0000] {base.py:83} INFO - Using connection ID 'market_postgres' for task execution.
+[2025-12-21T14:24:34.708+0000] {taskinstance.py:2731} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/models/taskinstance.py", line 444, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/models/taskinstance.py", line 414, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/operators/python.py", line 200, in execute
+    return_value = self.execute_callable()
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/operators/python.py", line 217, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+  File "/opt/airflow/backend/src/loaders/load_currencies_exchangerate.py", line 26, in load_exchange_rates
+    engine = create_engine(conn.get_uri())
+  File "<string>", line 2, in create_engine
+  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/util/deprecations.py", line 375, in warned
+    return fn(*args, **kwargs)
+  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/engine/create.py", line 518, in create_engine
+    entrypoint = u._get_entrypoint()
+  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/engine/url.py", line 662, in _get_entrypoint
+    cls = registry.load(name)
+  File "/home/airflow/.local/lib/python3.8/site-packages/sqlalchemy/util/langhelpers.py", line 343, in load
+    raise exc.NoSuchModuleError(
+sqlalchemy.exc.NoSuchModuleError: Can't load plugin: sqlalchemy.dialects:postgres
+[2025-12-21T14:24:34.759+0000] {taskinstance.py:1149} INFO - Marking task as FAILED. dag_id=currencies_exchangerate_hourly, task_id=load_exchange_rates, execution_date=20251221T142416, start_date=20251221T142420, end_date=20251221T142434
+[2025-12-21T14:24:34.840+0000] {standard_task_runner.py:107} ERROR - Failed to execute job 84 for task load_exchange_rates (Can't load plugin: sqlalchemy.dialects:postgres; 98)
+[2025-12-21T14:24:34.921+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 1
+[2025-12-21T14:24:35.001+0000] {taskinstance.py:3312} INFO - 0 downstream tasks scheduled from follow-on schedule check

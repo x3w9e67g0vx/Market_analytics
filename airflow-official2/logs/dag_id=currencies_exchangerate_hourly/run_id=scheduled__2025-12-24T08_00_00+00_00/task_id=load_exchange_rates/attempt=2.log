@@ -1,0 +1,24 @@
+[2025-12-24T09:05:06.715+0000] {taskinstance.py:1979} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: currencies_exchangerate_hourly.load_exchange_rates scheduled__2025-12-24T08:00:00+00:00 [queued]>
+[2025-12-24T09:05:06.733+0000] {taskinstance.py:1979} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: currencies_exchangerate_hourly.load_exchange_rates scheduled__2025-12-24T08:00:00+00:00 [queued]>
+[2025-12-24T09:05:06.734+0000] {taskinstance.py:2193} INFO - Starting attempt 2 of 2
+[2025-12-24T09:05:06.761+0000] {taskinstance.py:2217} INFO - Executing <Task(PythonOperator): load_exchange_rates> on 2025-12-24 08:00:00+00:00
+[2025-12-24T09:05:06.769+0000] {standard_task_runner.py:60} INFO - Started process 13180 to run task
+[2025-12-24T09:05:06.777+0000] {standard_task_runner.py:87} INFO - Running: ['***', 'tasks', 'run', 'currencies_exchangerate_hourly', 'load_exchange_rates', 'scheduled__2025-12-24T08:00:00+00:00', '--job-id', '221', '--raw', '--subdir', 'DAGS_FOLDER/currencies_exchangerate_dag.py', '--cfg-path', '/tmp/tmpjryut0ji']
+[2025-12-24T09:05:06.779+0000] {standard_task_runner.py:88} INFO - Job 221: Subtask load_exchange_rates
+[2025-12-24T09:05:06.874+0000] {task_command.py:423} INFO - Running <TaskInstance: currencies_exchangerate_hourly.load_exchange_rates scheduled__2025-12-24T08:00:00+00:00 [running]> on host 5c5cb0984e05
+[2025-12-24T09:05:07.068+0000] {taskinstance.py:2513} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='currencies_exchangerate_hourly' AIRFLOW_CTX_TASK_ID='load_exchange_rates' AIRFLOW_CTX_EXECUTION_DATE='2025-12-24T08:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='2' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2025-12-24T08:00:00+00:00'
+[2025-12-24T09:05:07.070+0000] {load_currencies_exchangerate.py:19} INFO - Fetching exchange rates for USD
+[2025-12-24T09:05:12.685+0000] {base.py:83} INFO - Using connection ID 'market_postgres' for task execution.
+[2025-12-24T09:05:12.696+0000] {sql.py:457} INFO - Running statement: 
+        DELETE FROM currencies_hourly
+        WHERE base_currency = %s
+          AND rate_ts = %s
+        , parameters: ('USD', datetime.datetime(2025, 12, 24, 9, 0, tzinfo=datetime.timezone.utc))
+[2025-12-24T09:05:12.699+0000] {sql.py:466} INFO - Rows affected: 0
+[2025-12-24T09:05:12.714+0000] {base.py:83} INFO - Using connection ID 'market_postgres' for task execution.
+[2025-12-24T09:05:12.734+0000] {sql.py:580} INFO - Done loading. Loaded a total of 10 rows into currencies_hourly
+[2025-12-24T09:05:12.736+0000] {load_currencies_exchangerate.py:68} INFO - Inserted 10 hourly rates at 2025-12-24 09:00:00+00:00
+[2025-12-24T09:05:12.739+0000] {python.py:202} INFO - Done. Returned value was: None
+[2025-12-24T09:05:12.761+0000] {taskinstance.py:1149} INFO - Marking task as SUCCESS. dag_id=currencies_exchangerate_hourly, task_id=load_exchange_rates, execution_date=20251224T080000, start_date=20251224T090506, end_date=20251224T090512
+[2025-12-24T09:05:12.801+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 0
+[2025-12-24T09:05:12.848+0000] {taskinstance.py:3312} INFO - 1 downstream tasks scheduled from follow-on schedule check

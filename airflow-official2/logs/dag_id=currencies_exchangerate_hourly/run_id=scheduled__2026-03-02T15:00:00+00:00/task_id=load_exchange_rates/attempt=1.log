@@ -1,0 +1,41 @@
+[2026-03-03T10:20:36.419+0000] {taskinstance.py:1979} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: currencies_exchangerate_hourly.load_exchange_rates scheduled__2026-03-02T15:00:00+00:00 [queued]>
+[2026-03-03T10:20:36.426+0000] {taskinstance.py:1979} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: currencies_exchangerate_hourly.load_exchange_rates scheduled__2026-03-02T15:00:00+00:00 [queued]>
+[2026-03-03T10:20:36.426+0000] {taskinstance.py:2193} INFO - Starting attempt 1 of 2
+[2026-03-03T10:20:36.437+0000] {taskinstance.py:2217} INFO - Executing <Task(PythonOperator): load_exchange_rates> on 2026-03-02 15:00:00+00:00
+[2026-03-03T10:20:36.444+0000] {standard_task_runner.py:60} INFO - Started process 68 to run task
+[2026-03-03T10:20:36.448+0000] {standard_task_runner.py:87} INFO - Running: ['***', 'tasks', 'run', 'currencies_exchangerate_hourly', 'load_exchange_rates', 'scheduled__2026-03-02T15:00:00+00:00', '--job-id', '84', '--raw', '--subdir', 'DAGS_FOLDER/currencies_exchangerate_dag.py', '--cfg-path', '/tmp/tmpgbj9_pk2']
+[2026-03-03T10:20:36.449+0000] {standard_task_runner.py:88} INFO - Job 84: Subtask load_exchange_rates
+[2026-03-03T10:20:36.497+0000] {task_command.py:423} INFO - Running <TaskInstance: currencies_exchangerate_hourly.load_exchange_rates scheduled__2026-03-02T15:00:00+00:00 [running]> on host 155a1b59be96
+[2026-03-03T10:20:36.573+0000] {taskinstance.py:2513} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='currencies_exchangerate_hourly' AIRFLOW_CTX_TASK_ID='load_exchange_rates' AIRFLOW_CTX_EXECUTION_DATE='2026-03-02T15:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2026-03-02T15:00:00+00:00'
+[2026-03-03T10:20:36.574+0000] {load_currencies_exchangerate.py:19} INFO - Fetching exchange rates for USD
+[2026-03-03T10:20:38.675+0000] {base.py:83} INFO - Using connection ID 'market_postgres' for task execution.
+[2026-03-03T10:20:38.684+0000] {sql.py:457} INFO - Running statement: 
+        DELETE FROM currencies_hourly
+        WHERE base_currency = %s
+          AND rate_ts = %s
+        , parameters: ('USD', datetime.datetime(2026, 3, 3, 10, 0, tzinfo=datetime.timezone.utc))
+[2026-03-03T10:20:38.690+0000] {sql.py:466} INFO - Rows affected: 0
+[2026-03-03T10:20:38.696+0000] {base.py:83} INFO - Using connection ID 'market_postgres' for task execution.
+[2026-03-03T10:20:38.706+0000] {taskinstance.py:2731} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/models/taskinstance.py", line 444, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/models/taskinstance.py", line 414, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/operators/python.py", line 200, in execute
+    return_value = self.execute_callable()
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/operators/python.py", line 217, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+  File "/opt/airflow/backend/src/loaders/load_currencies_exchangerate.py", line 56, in load_exchange_rates
+    hook.insert_rows(
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/providers/common/sql/hooks/sql.py", line 573, in insert_rows
+    cur.execute(sql, values)
+psycopg2.errors.UniqueViolation: duplicate key value violates unique constraint "currencies_hourly_base_currency_quote_currency_rate_ts_key"
+DETAIL:  Key (base_currency, quote_currency, rate_ts)=(USD, EUR, 2026-03-03 10:00:00) already exists.
+
+[2026-03-03T10:20:38.714+0000] {taskinstance.py:1149} INFO - Marking task as UP_FOR_RETRY. dag_id=currencies_exchangerate_hourly, task_id=load_exchange_rates, execution_date=20260302T150000, start_date=20260303T102036, end_date=20260303T102038
+[2026-03-03T10:20:38.727+0000] {standard_task_runner.py:107} ERROR - Failed to execute job 84 for task load_exchange_rates (duplicate key value violates unique constraint "currencies_hourly_base_currency_quote_currency_rate_ts_key"
+DETAIL:  Key (base_currency, quote_currency, rate_ts)=(USD, EUR, 2026-03-03 10:00:00) already exists.
+; 68)
+[2026-03-03T10:20:38.746+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 1
+[2026-03-03T10:20:38.766+0000] {taskinstance.py:3312} INFO - 0 downstream tasks scheduled from follow-on schedule check

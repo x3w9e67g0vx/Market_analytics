@@ -1,0 +1,40 @@
+[2025-12-21T13:28:52.304+0000] {taskinstance.py:1979} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: currencies_exchangerate_hourly.load_exchange_rates scheduled__2025-12-21T12:00:00+00:00 [queued]>
+[2025-12-21T13:28:52.528+0000] {taskinstance.py:1979} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: currencies_exchangerate_hourly.load_exchange_rates scheduled__2025-12-21T12:00:00+00:00 [queued]>
+[2025-12-21T13:28:52.570+0000] {taskinstance.py:2193} INFO - Starting attempt 1 of 1
+[2025-12-21T13:28:52.768+0000] {taskinstance.py:2217} INFO - Executing <Task(PythonOperator): load_exchange_rates> on 2025-12-21 12:00:00+00:00
+[2025-12-21T13:28:52.844+0000] {standard_task_runner.py:60} INFO - Started process 190 to run task
+[2025-12-21T13:28:52.887+0000] {standard_task_runner.py:87} INFO - Running: ['***', 'tasks', 'run', 'currencies_exchangerate_hourly', 'load_exchange_rates', 'scheduled__2025-12-21T12:00:00+00:00', '--job-id', '72', '--raw', '--subdir', 'DAGS_FOLDER/currencies_exchangerate_dag.py', '--cfg-path', '/tmp/tmphhv9ofjx']
+[2025-12-21T13:28:52.914+0000] {standard_task_runner.py:88} INFO - Job 72: Subtask load_exchange_rates
+[2025-12-21T13:28:53.548+0000] {task_command.py:423} INFO - Running <TaskInstance: currencies_exchangerate_hourly.load_exchange_rates scheduled__2025-12-21T12:00:00+00:00 [running]> on host ffb46a214552
+[2025-12-21T13:28:54.130+0000] {taskinstance.py:2513} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='currencies_exchangerate_hourly' AIRFLOW_CTX_TASK_ID='load_exchange_rates' AIRFLOW_CTX_EXECUTION_DATE='2025-12-21T12:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2025-12-21T12:00:00+00:00'
+[2025-12-21T13:28:54.164+0000] {logging_mixin.py:188} INFO - Fetching exchange rates for USD → ['EUR', 'RUB', 'GBP', 'JPY']
+[2025-12-21T13:28:54.168+0000] {logging_mixin.py:188} INFO - URL: https://api.exchangerate.host/latest
+[2025-12-21T13:28:54.174+0000] {logging_mixin.py:188} INFO - Params: {'access_key': 'a8b40eaa71b005c5214fee3774f291ff', 'base': 'USD', 'symbols': 'EUR,RUB,GBP,JPY'}
+[2025-12-21T13:28:57.230+0000] {taskinstance.py:2731} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/opt/airflow/backend/src/api/exchangerate.py", line 30, in get_exchange_rates
+    response.raise_for_status()
+  File "/home/airflow/.local/lib/python3.8/site-packages/requests/models.py", line 1021, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 404 Client Error: Not Found for url: https://api.exchangerate.host/latest?access_key=a8b40eaa71b005c5214fee3774f291ff&base=USD&symbols=EUR%2CRUB%2CGBP%2CJPY
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/models/taskinstance.py", line 444, in _execute_task
+    result = _execute_callable(context=context, **execute_callable_kwargs)
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/models/taskinstance.py", line 414, in _execute_callable
+    return execute_callable(context=context, **execute_callable_kwargs)
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/operators/python.py", line 200, in execute
+    return_value = self.execute_callable()
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/operators/python.py", line 217, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+  File "/opt/airflow/backend/src/loaders/load_currencies_exchangerate.py", line 18, in load_exchange_rates
+    response = get_exchange_rates(base_currency, target_currencies)
+  File "/opt/airflow/backend/src/api/exchangerate.py", line 32, in get_exchange_rates
+    raise RuntimeError(f"Failed to fetch exchange rates: {e}")
+RuntimeError: Failed to fetch exchange rates: 404 Client Error: Not Found for url: https://api.exchangerate.host/latest?access_key=a8b40eaa71b005c5214fee3774f291ff&base=USD&symbols=EUR%2CRUB%2CGBP%2CJPY
+[2025-12-21T13:28:57.353+0000] {taskinstance.py:1149} INFO - Marking task as FAILED. dag_id=currencies_exchangerate_hourly, task_id=load_exchange_rates, execution_date=20251221T120000, start_date=20251221T132852, end_date=20251221T132857
+[2025-12-21T13:28:57.628+0000] {standard_task_runner.py:107} ERROR - Failed to execute job 72 for task load_exchange_rates (Failed to fetch exchange rates: 404 Client Error: Not Found for url: https://api.exchangerate.host/latest?access_key=a8b40eaa71b005c5214fee3774f291ff&base=USD&symbols=EUR%2CRUB%2CGBP%2CJPY; 190)
+[2025-12-21T13:28:57.762+0000] {local_task_job_runner.py:234} INFO - Task exited with return code 1
+[2025-12-21T13:28:57.965+0000] {taskinstance.py:3312} INFO - 0 downstream tasks scheduled from follow-on schedule check
